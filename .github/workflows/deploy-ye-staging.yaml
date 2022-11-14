@@ -1,0 +1,23 @@
+name: Deploy yearn-exporter to STAGING
+on:
+  workflow_dispatch:
+    inputs:
+      docker_image_tag:
+        description: Docker image tag
+        required: true
+        default: latest
+
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to staging
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USERNAME }}
+          key: ${{ secrets.STAGING_KEY }}
+          port: ${{ secrets.STAGING_PORT }}
+          script: bash -c 'rm -fr $HOME/yearn-exporter && \
+            git clone https://github.com/yearn/yearn-exporter.git $HOME/yearn-exporter && \
+            $HOME/yearn-exporter/deploy.sh "${{ github.event.inputs.docker_image_tag }}" "$HOME/.env" "https:://staging.yearn.vision"'
