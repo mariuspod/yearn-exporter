@@ -9,7 +9,7 @@ from typing import Callable, Iterable, Iterator, List, NoReturn, Union
 
 import requests
 
-from yearn.outputs.victoria import output_duration
+from yearn.outputs.timescale import output_duration
 
 POOL_SIZE = int(os.environ.get("POOL_SIZE", 4))
 CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", 50))
@@ -190,7 +190,7 @@ def _get_interval_map(end):
 
 
 def has_data(ts, data_query):
-    base_url = os.environ.get('VM_URL', 'http://victoria-metrics:8428')
+    base_url = os.environ.get('PROMSCALE_URL', 'http://promscale:9201')
     # query for a metric which should be present
     url = f'{base_url}/api/v1/query?query={data_query}&time={int(ts)}'
     headers = {

@@ -9,8 +9,8 @@ from yearn.multicall2 import fetch_multicall
 from yearn.networks import Network
 from yearn.utils import closest_block_after_timestamp, safe_views
 from yearn.snapshot_range_helper import (start_bidirectional_export, time_tracking)
-from yearn.outputs.victoria.output_helper import _build_item, _post
-from yearn.outputs.victoria import output_duration
+from yearn.outputs.timescale.output_helper import _build_item, _post
+from yearn.outputs.timescale import output_duration
 
 sentry_sdk.set_tag('script','veyfi_exporter')
 

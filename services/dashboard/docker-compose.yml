@@ -26,6 +26,7 @@ x-envs: &envs
   - MAX_SLEEP_TIME
   # This is a temporary hack that can be removed once deps support eth_hash==0.5.0. Creds to bunny for finding this.
   - ETH_HASH_BACKEND=${ETH_HASH_BACKEND:-pysha3}
+  - PROMSCALE_URL
 
   # APY ENVS
   - AWS_ACCESS_KEY
@@ -57,7 +58,7 @@ x-envs: &envs
   - OPTISCAN_TOKEN
 
   # POSTGRES ENVS
-  - PGHOST=postgres
+  - PGHOST=timescale
   - PGPORT=5432
   - PGDATABASE=postgres
   - PGUSER=postgres
@@ -75,6 +76,5 @@ services:
     networks:
       - yearn-exporter-infra_stack
     external_links:
-      - yearn-exporter-infra-postgres-1:postgres
-      - yearn-exporter-infra-victoria-metrics-1:victoria-metrics
+      - yearn-exporter-infra-promscale-1:promscale
     restart: on-failure

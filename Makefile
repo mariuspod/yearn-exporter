@@ -38,7 +38,7 @@ tvl-build:
 # BASE recipes for running all exporters #
 ##########################################
 
-# postgres, grafana, victoria
+# postgres, grafana, timescale
 infra:
 	docker-compose --file services/dashboard/docker-compose.infra.yml --project-directory . -p yearn-exporter-infra up --detach
 

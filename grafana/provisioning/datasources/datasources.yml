@@ -1,27 +1,27 @@
 apiVersion: 1
 
 datasources:
-- name: 'DS_PROMETHEUS'
-  type: 'prometheus'
-  access: 'proxy'
-  org_id: 1
-  url: 'http://victoria-metrics:8428'
-  is_default: true
-  version: 1
-  editable: false
+  - name: "DS_PROMETHEUS"
+    type: "prometheus"
+    access: "proxy"
+    org_id: 1
+    url: "http://promscale:9201"
+    is_default: true
+    version: 1
+    editable: false
 
-- name: POSTGRES
-  type: postgres
-  org_id: 1
-  url: postgres:5432
-  database: $PGDATABASE
-  user: $PGUSER
-  secureJsonData:
-    password: $PGPASSWORD
-  jsonData:
-    sslmode: 'disable'
-    maxOpenConns: 0
-    maxIdleConns: 2
-    connMaxLifetime: 14400
-    postgresVersion: 903
-    timescaledb: false
+  - name: POSTGRES
+    type: postgres
+    org_id: 1
+    url: postgres:5432
+    database: $PGDATABASE
+    user: $PGUSER
+    secureJsonData:
+      password: $PGPASSWORD
+    jsonData:
+      sslmode: "disable"
+      maxOpenConns: 0
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+      postgresVersion: 903
+      timescaledb: false

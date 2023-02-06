@@ -2,36 +2,16 @@ version: "3.7"
 
 volumes:
   grafana_data: {}
-  victoria_metrics_data: {}
   postgres_data: {}
 
 networks:
   stack:
 
 services:
-  vmagent:
-    image: victoriametrics/vmagent:heads-public-single-node-0-g52eb9c99e
+  prometheus:
+    image: prom/prometheus:v2.42.0
     volumes:
       - ./prometheus/:/etc/prometheus/
-    command:
-      - "-promscrape.config=/etc/prometheus/prometheus.yml"
-      - "-remoteWrite.url=http://victoria-metrics:8428/api/v1/write"
-    links:
-      - victoria-metrics:victoria-metrics
-    depends_on:
-      - victoria-metrics
-    networks:
-      - stack
-    restart: always
-
-  victoria-metrics:
-    image: victoriametrics/victoria-metrics:v1.81.1
-    volumes:
-      - victoria_metrics_data:/victoria-metrics-data
-    command:
-      - "-retentionPeriod=10y"
-    ports:
-      - 127.0.0.1:8428:8428
     networks:
       - stack
     restart: always
@@ -39,8 +19,8 @@ services:
   grafana:
     image: grafana/grafana:9.2.1
     depends_on:
-      - victoria-metrics
-      - postgres
+      - timescale
+      - promscale
     ports:
       - 3000:3000
     environment:
@@ -86,8 +66,8 @@ services:
       - "/:/host:ro,rslave"
     restart: always
 
-  postgres:
-    image: postgres
+  timescale:
+    image: timescale/timescaledb-ha:pg15.1-ts2.9.2-latest
     ports:
       - 127.0.0.1:5432:5432
     environment:
@@ -97,5 +77,17 @@ services:
     networks:
       - stack
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/home/postgres/pgdata/data
+    restart: always
+
+  promscale:
+    image: timescale/promscale:0.17
+    ports:
+      - 127.0.0.1:9201:9201
+    environment:
+      - PROMSCALE_DB_URI=postgres://postgres:yearn-exporter@timescale/postgres?sslmode=allow
+    depends_on:
+      - timescale
+    networks:
+      - stack
     restart: always
