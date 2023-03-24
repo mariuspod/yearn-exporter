@@ -88,7 +88,7 @@ def get_samples(now_time: Optional[datetime] = None) -> ApySamples:
         now = web3.eth.block_number
     else:
         now = closest_block_after_timestamp(now_time.timestamp(), True)
-    day_ago = closest_block_after_timestamp((now_time - timedelta(day=1)).timestamp(), True)
+    day_ago = closest_block_after_timestamp((now_time - timedelta(days=1)).timestamp(), True)
     week_ago = closest_block_after_timestamp((now_time - timedelta(days=7)).timestamp(), True)
     month_ago = closest_block_after_timestamp((now_time - timedelta(days=31)).timestamp(), True)
     return ApySamples(now, day_ago, week_ago, month_ago)
