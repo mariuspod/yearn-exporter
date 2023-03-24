@@ -29,18 +29,17 @@ class ApyFees:
 @dataclass
 class ApyBlocks:
     now: int
-    day_ago: int
     week_ago: int
     month_ago: int
     inception: int
+    day_ago: int
 
 @dataclass
 class ApyPoints:
-    day_ago: float
     week_ago: float
     month_ago: float
     inception: float
-
+    day_ago: float
 
 @dataclass
 class Apy:
@@ -58,10 +57,9 @@ class Apy:
 @dataclass
 class ApySamples:
     now: int
-    day_ago: int
     week_ago: int
     month_ago: int
-
+    day_ago: int
 
 class ApyError(ValueError):
     type: str
@@ -88,7 +86,7 @@ def get_samples(now_time: Optional[datetime] = None) -> ApySamples:
         now = web3.eth.block_number
     else:
         now = closest_block_after_timestamp(now_time.timestamp(), True)
-    day_ago = closest_block_after_timestamp((now_time - timedelta(days=1)).timestamp(), True)
     week_ago = closest_block_after_timestamp((now_time - timedelta(days=7)).timestamp(), True)
     month_ago = closest_block_after_timestamp((now_time - timedelta(days=31)).timestamp(), True)
-    return ApySamples(now, day_ago, week_ago, month_ago)
+    day_ago = closest_block_after_timestamp((now_time - timedelta(days=1)).timestamp(), True)
+    return ApySamples(now, week_ago, month_ago)
