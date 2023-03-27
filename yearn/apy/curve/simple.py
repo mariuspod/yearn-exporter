@@ -219,11 +219,13 @@ def calculate_simple(vault, gauge: Gauge, samples: ApySamples) -> Apy:
     now_price = price_per_share(block_identifier=samples.now)
     try:
         week_ago_price = price_per_share(block_identifier=samples.week_ago)
+        day_ago_price = price_per_share(block_identifier=samples.day_ago)
     except ValueError:
         raise ApyError("crv", "insufficient data")
 
     now_point = SharePricePoint(samples.now, now_price)
     week_ago_point = SharePricePoint(samples.week_ago, week_ago_price)
+    day_ago_point = SharePricePoint(samples.day_ago, day_ago_price)
 
     # FIXME: crvANKR's pool apy going crazy
     if vault and vault.vault.address == "0xE625F5923303f1CE7A43ACFEFd11fd12f30DbcA4":
@@ -236,6 +238,8 @@ def calculate_simple(vault, gauge: Gauge, samples: ApySamples) -> Apy:
     else:
         pool_apr = calculate_roi(now_point, week_ago_point)
         pool_apy = (((pool_apr / 365) + 1) ** 365) - 1
+        daily_pool_apr = calculate_roi(now_point, day_ago_point)
+        daily_pool_apy = (((daily_pool_apr / 365) +1) ** 365) - 1
 
     # prevent circular import for partners calculations
     from yearn.v2.vaults import Vault as VaultV2

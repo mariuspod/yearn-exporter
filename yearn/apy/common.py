@@ -32,13 +32,14 @@ class ApyBlocks:
     week_ago: int
     month_ago: int
     inception: int
+    day_ago: int
 
 @dataclass
 class ApyPoints:
     week_ago: float
     month_ago: float
     inception: float
-
+    day_ago: float
 
 @dataclass
 class Apy:
@@ -58,7 +59,7 @@ class ApySamples:
     now: int
     week_ago: int
     month_ago: int
-
+    day_ago: int
 
 class ApyError(ValueError):
     type: str
@@ -87,4 +88,5 @@ def get_samples(now_time: Optional[datetime] = None) -> ApySamples:
         now = closest_block_after_timestamp(now_time.timestamp(), True)
     week_ago = closest_block_after_timestamp((now_time - timedelta(days=7)).timestamp(), True)
     month_ago = closest_block_after_timestamp((now_time - timedelta(days=31)).timestamp(), True)
+    day_ago = closest_block_after_timestamp((now_time - timedelta(days=1)).timestamp(), True)
     return ApySamples(now, week_ago, month_ago)
